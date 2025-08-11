@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Loan Eligibility Calculator</title>
+</head>
+<body>
+  <h1>Loan Eligibility Calculator</h1>
+  <p>Check if you qualify for a loan based on income, credit score, and debt.</p>
+
+  <form id="loanForm">
+    <label>Monthly Income ($): </label>
+    <input type="text" id="income" required><br><br>
+
+    <label>Loan Amount Wanted ($): </label>
+    <input type="text" id="loan" required><br><br>
+
+    <label>Credit Score: </label>
+    <input type="text" id="credit" required><br><br>
+
+    <label>Total Monthly Debt ($): </label>
+    <input type="text" id="debt" required><br><br>
+
+    <button type="submit">Check Eligibility</button>
+  </form>
+
+  <h2>Result:</h2>
+  <p id="result"></p>
+
+  <script>
+    document.getElementById("loanForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      let income = parseFloat(document.getElementById("income").value);
+      let loan = parseFloat(document.getElementById("loan").value);
+      let credit = parseInt(document.getElementById("credit").value);
+      let debt = parseFloat(document.getElementById("debt").value);
+
+      if (isNaN(income) || isNaN(loan) || isNaN(credit) || isNaN(debt)) {
+        document.getElementById("result").innerText = "Please enter valid numbers in all fields.";
+        return;
+      }
+
+      let dti = (debt / income) * 100; // Debt-to-income ratio
+
+      if (credit >= 650 && dti <= 40 && loan <= income * 10) {
+        document.getElementById("result").innerText = "Approved ✅";
+      } else {
+        document.getElementById("result").innerText = "Not Approved ❌";
+      }
+    });
+  </script>
+</body>
+</html>
